@@ -163,7 +163,64 @@ else:
     path=a_star(g,h,s,d)
     if path: draw(list(zip(path,path[1:])))
 ```
+- SHORTER CODE
+```
+from collections import defaultdict
+import networkx as nx
+import matplotlib.pyplot as plt
 
+def astar(g,h,s,d):
+    q={s}; c={s:0}; p={}
+    while q:
+        u=min(q,key=lambda x:c[x]+h[x])
+        q.remove(u)
+        if u==d:
+            r=[]
+            while u:r.append(u); u=p.get(u)
+            r=r[::-1]
+            print("\nShortest Path :", " -> ".join(r))
+            print("Total Cost :",c[d])
+            return r
+        for v,w in g[u]:
+            t=c[u]+w
+            if t<c.get(v,float('inf')):
+                c[v]=t; p[v]=u; q.add(v)
+    print("Path does not exist!")
+
+g=defaultdict(list); G=nx.Graph()
+n,e=map(int,input("Enter number of nodes and edges: ").split())
+print("\nEnter the edges (u v cost):")
+for i in range(e):
+    u,v,w=input(f"Edge {i+1}: ").split()
+    w=int(w); g[u].append((v,w)); g[v].append((u,w)); G.add_edge(u,v,weight=w)
+
+print("\nAdjacency List")
+for u in g: print(u,"->",g[u])
+
+print("\nEnter Heuristic Values")
+h=dict(input(f"{i+1}. Node Heuristic : ").split() for i in range(n))
+h={u:int(v) for u,v in h.items()}
+print("\nHeuristic Values\n",h)
+
+pos=nx.spring_layout(G,seed=20)
+el=nx.get_edge_attributes(G,'weight')
+
+def draw(p=[]):
+    nx.draw(G,pos,with_labels=True,node_color="skyblue",node_size=1800)
+    nx.draw_networkx_edge_labels(G,pos,edge_labels=el)
+    if p: nx.draw_networkx_edges(G,pos,edgelist=p,edge_color="red",width=4)
+    plt.title("Shortest Path Highlighted")
+    plt.axis("off"); plt.show()
+
+draw()
+s=input("\nEnter Start Node: "); d=input("Enter Goal Node: ")
+if s not in g: print("Invalid Start Node!")
+elif d not in g: print("Invalid Goal Node!")
+else:
+    p=astar(g,h,s,d)
+    if p: draw(list(zip(p,p[1:])))
+  ```
+  
 # EXP 5 HILL CLIMBING
 
 ```
