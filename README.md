@@ -424,6 +424,47 @@ else:
     print("No solution found.")
 ```
 
+- FOR TWO EXAMPLES
+```
+from itertools import permutations
+
+def solve_send_more():
+    for p in permutations(range(10),8):
+        S,E,N,D,M,O,R,Y=p
+        if S==0 or M==0: continue
+        SEND=1000*S+100*E+10*N+D
+        MORE=1000*M+100*O+10*R+E
+        MONEY=10000*M+1000*O+100*N+10*E+Y
+        if SEND+MORE==MONEY: return SEND,MORE,MONEY
+
+def solve_two_four():
+    for p in permutations(range(10),6):
+        T,W,O,F,U,R=p
+        if T==0 or F==0: continue
+        TWO=100*T+10*W+O
+        FOUR=1000*F+100*O+10*U+R
+        if TWO+TWO==FOUR: return TWO,FOUR
+
+a=solve_send_more()
+b=solve_two_four()
+
+if a:
+    SEND, MORE, MONEY = a
+    print(f'SEND = {SEND}')
+    print(f'MORE = {MORE}')
+    print(f'MONEY = {MONEY}')
+else: print("No solution found.")
+
+print()
+
+if b:
+  TWO, FOUR = b
+  print(f'TWO = {TWO}')
+  print(f'TWO = {TWO}')  
+  print(f'FOUR = {FOUR}')
+else: print("No solution found.")
+```
+
 # ExpNo 9: Solve Wumpus World Problem using Python demonstrating Inferences from Propositional Logic
 https://github.com/SyedSaifGhouse/wumpus__world/blob/main/README.md
 ```
