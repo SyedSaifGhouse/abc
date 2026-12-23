@@ -258,7 +258,28 @@ def hits_algorithm(adjacency_matrix, max_iterations=100, tol=1.0e-6):
 
     return authority_scores, hub_scores
 ```
+SHORTEN FUNCTION PART
+```
+def hits_algorithm(adjacency_matrix,max_iterations=100,tol=1.0e-6):
+    n=len(adjacency_matrix)
+    authority_scores=hub_scores=np.ones(n)
 
+    for i in range(max_iterations):
+        new_authority_scores=adjacency_matrix.T @ hub_scores
+        new_authority_scores/=np.linalg.norm(new_authority_scores)
+
+        new_hub_scores=adjacency_matrix @ new_authority_scores
+        new_hub_scores/=np.linalg.norm(new_hub_scores)
+
+        if (np.linalg.norm(new_authority_scores-authority_scores)<tol and
+            np.linalg.norm(new_hub_scores-hub_scores)<tol):
+            authority_scores,hub_scores=new_authority_scores,new_hub_scores
+            break
+
+        authority_scores,hub_scores=new_authority_scores,new_hub_scores
+
+    return authority_scores,hub_scores
+```
 
 # EX8 Web Scraping On E-commerce platform using BeautifulSoup
 https://github.com/SyedSaifGhouse/WDM_EXP8
