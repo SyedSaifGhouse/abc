@@ -60,34 +60,77 @@ print(dfs(g,input(),defaultdict(bool),[]))
 nx.draw(G,nx.spring_layout(G),with_labels=True,node_color="lightblue",edge_color="red",node_size=2000,font_weight="bold")
 plt.show()
 ```
+only function
+```
+from collections import defaultdict
+import networkx as nx
+import matplotlib.pyplot as plt
+
+def dfs(graph,start,visited,path):
+    path.append(start)
+    visited[start]=True
+    for neighbour in graph[start]:
+        if visited[neighbour]==False:
+            dfs(graph,neighbour,visited,path)
+    return path
+
+graph=defaultdict(list)
+G=nx.Graph()
+```
 
 # ExpNo 3 : Implement Breadth First Search Traversal of a Graph
 https://github.com/SyedSaifGhouse/DEPTH-FIRST-SEARCH/blob/main/README.md
 ```
-from collections import defaultdict,deque
+from collections import deque
+from collections import defaultdict
 
-def bfs(g,s,v,p):
-    q=deque([s])
-    v[s]=1
-    while q:
-        n=q.popleft()
-        p.append(n)
-        for x in g[n]:
-            if not v[x]:
-                v[x]=1
-                q.append(x)
-    return p
+def bfs(graph,start,visited,path):
+    queue = deque()
+    path.append(start)
+    queue.append(start)
+    visited[start] = True
+    while len(queue) != 0:
+        tmpnode = queue.popleft()
+        for neighbour in graph[tmpnode]:
+            if visited[neighbour] == False:
+                path.append(neighbour)
+                queue.append(neighbour)
+                visited[neighbour] = True
+    return path
 
-print("enter vertices and edges")
-g=defaultdict(list)
-v,e=map(int,input().split())
-print("enter edges u v")
-for _ in range(e):
-    u,v=input().split()
-    g[u].append(v)
-    g[v].append(u)
+graph = defaultdict(list)
+v,e = map(int,input().split())
+for i in range(e):
+    u,v = map(str,input().split())
+    graph[u].append(v)
+    graph[v].append(u)
 
-print("BFS Traversal Path:",bfs(g,input("Enter start node: "),defaultdict(bool),[]))
+start = 'A'
+path = []
+visited = defaultdict(bool)
+traversedpath = bfs(graph,start,visited,path)
+print(traversedpath)
+```
+only function
+```
+from collections import deque
+from collections import defaultdict
+
+def bfs(graph,start,visited,path):
+    queue = deque()
+    path.append(start)
+    queue.append(start)
+    visited[start] = True
+    while len(queue) != 0:
+        tmpnode = queue.popleft()
+        for neighbour in graph[tmpnode]:
+            if visited[neighbour] == False:
+                path.append(neighbour)
+                queue.append(neighbour)
+                visited[neighbour] = True
+    return path
+
+graph = defaultdict(list)
 ```
 
 
@@ -163,63 +206,61 @@ else:
     path=a_star(g,h,s,d)
     if path: draw(list(zip(path,path[1:])))
 ```
-- SHORTER CODE
+- FUNCTION
 ```
-from collections import defaultdict
-import networkx as nx
-import matplotlib.pyplot as plt
+def aStarAlgo(start_node, stop_node):
+    open_set = set(start_node)
+    closed_set = set()
+    g = {}
+    parents = {}
 
-def astar(g,h,s,d):
-    q={s}; c={s:0}; p={}
-    while q:
-        u=min(q,key=lambda x:c[x]+h[x])
-        q.remove(u)
-        if u==d:
-            r=[]
-            while u:r.append(u); u=p.get(u)
-            r=r[::-1]
-            print("\nShortest Path :", " -> ".join(r))
-            print("Total Cost :",c[d])
-            return r
-        for v,w in g[u]:
-            t=c[u]+w
-            if t<c.get(v,float('inf')):
-                c[v]=t; p[v]=u; q.add(v)
-    print("Path does not exist!")
+    g[start_node] = 0
+    parents[start_node] = start_node
 
-g=defaultdict(list); G=nx.Graph()
-n,e=map(int,input("Enter number of nodes and edges: ").split())
-print("\nEnter the edges (u v cost):")
-for i in range(e):
-    u,v,w=input(f"Edge {i+1}: ").split()
-    w=int(w); g[u].append((v,w)); g[v].append((u,w)); G.add_edge(u,v,weight=w)
+    while len(open_set) > 0:
+        n = None
 
-print("\nAdjacency List")
-for u in g: print(u,"->",g[u])
+        for v in open_set:
+            if n == None or g[v] + heuristic(v) < g[n] + heuristic(n):
+                n = v
 
-print("\nEnter Heuristic Values")
-h=dict(input(f"{i+1}. Node Heuristic : ").split() for i in range(n))
-h={u:int(v) for u,v in h.items()}
-print("\nHeuristic Values\n",h)
+        if n == stop_node or Graph_nodes[n] == None:
+            pass
+        else:
+            for (m, weight) in get_neighbors(n):
+                if m not in open_set and m not in closed_set:
+                    open_set.add(m)
+                    parents[m] = n
+                    g[m] = g[n] + weight
+                else:
+                    if g[m] > g[n] + weight:
+                        g[m] = g[n] + weight
+                        parents[m] = n
+                        if m in closed_set:
+                            closed_set.remove(m)
+                            open_set.add(m)
 
-pos=nx.spring_layout(G,seed=20)
-el=nx.get_edge_attributes(G,'weight')
+        if n == None:
+            print('Path does not exist!')
+            return None
 
-def draw(p=[]):
-    nx.draw(G,pos,with_labels=True,node_color="skyblue",node_size=1800)
-    nx.draw_networkx_edge_labels(G,pos,edge_labels=el)
-    if p: nx.draw_networkx_edges(G,pos,edgelist=p,edge_color="red",width=4)
-    plt.title("Shortest Path Highlighted")
-    plt.axis("off"); plt.show()
+        if n == stop_node:
+            path = []
+            while parents[n] != n:
+                path.append(n)
+                n = parents[n]
 
-draw()
-s=input("\nEnter Start Node: "); d=input("Enter Goal Node: ")
-if s not in g: print("Invalid Start Node!")
-elif d not in g: print("Invalid Goal Node!")
-else:
-    p=astar(g,h,s,d)
-    if p: draw(list(zip(p,p[1:])))
-  ```
+            path.append(start_node)
+            path.reverse()
+            print('Path found: {}'.format(path))
+            return path
+
+        open_set.remove(n)
+        closed_set.add(n)
+
+    print('Path does not exist!')
+    return None
+```
   
 # EXP 5 HILL CLIMBING
 https://github.com/SyedSaifGhouse/HILL-CLIMBING/blob/main/README.md
@@ -243,6 +284,33 @@ def SimpleHillClimbing():
         t=score(c)
         print(c)
         if t<s: b,s=c,t
+
+SimpleHillClimbing()
+```
+FUNCTION ONLY
+```
+import random
+import string
+
+def SimpleHillClimbing():
+    answer = input("Enter the String:")
+
+    best = generate_random_solution(answer)
+    best_score = evaluate(best, answer)
+
+    while True:
+        print("Score:", best_score, " Solution:", "".join(best))
+
+        if best_score == 0:
+            print("\nTarget String Found!")
+            break
+
+        new_solution = mutate_solution(list(best))
+        score = evaluate(new_solution, answer)
+
+        if score < best_score:
+            best = new_solution
+            best_score = score
 
 SimpleHillClimbing()
 ```
@@ -323,6 +391,61 @@ class Game:
 if __name__=="__main__":
     Game().play()
 ```
+FUNCTION ONLY
+```
+def max():
+    
+    maxv = -2
+    px = None
+    py = None
+    result = is_end()
+    
+    if result == 'X':
+        return (-1, 0, 0)
+    elif result == 'O':
+        return (1, 0, 0)
+    elif result == '.':
+        return (0, 0, 0)
+    for i in range(0, 3):
+        for j in range(0, 3):
+            if current_state[i][j] == '.':
+                # On the empty field player 'O' makes a move and calls Min
+                # That's one branch of the game tree.
+                current_state[i][j] = 'O'
+                (m, min_i, min_j) = min()
+                # Fixing the maxv value if needed
+                if m > maxv:
+                    maxv = m
+                    px = i
+                    py = j
+                # Setting back the field to empty
+                current_state[i][j] = '.'
+    return (maxv, px, py)
+def min():
+    
+    minv = 2
+    qx = None
+    qy = None
+    result = is_end()
+    if result == 'X':
+        return (-1, 0, 0)
+    elif result == 'O':
+        return (1, 0, 0)
+    elif result == '.':
+        return (0, 0, 0)
+    for i in range(0, 3):
+        for j in range(0, 3):
+            if current_state[i][j] == '.':
+                current_state[i][j] = 'X'
+                (m, max_i, max_j) = max()
+                if m < minv:
+                    minv = m
+                    qx = i
+                    qy = j
+                current_state[i][j] = '.'
+    return (minv, qx, qy)
+
+```
 
 
 # ExpNo 7 : Implement Alpha-beta pruning of Minimax Search Algorithm for a Simple TIC-TAC-TOE game
@@ -392,6 +515,81 @@ class Game:
                 s.player_turn='X'
 
 Game().play_alpha_beta()
+```
+ONLY FUNCTION
+```
+def max_alpha_beta(alpha, beta):
+    maxv = -2
+    px = None
+    py = None
+
+    result = is_end()
+
+    if result == 'X':
+        return (-1, 0, 0)
+    elif result == 'O':
+        return (1, 0, 0)
+    elif result == '.':
+        return (0, 0, 0)
+
+    for i in range(0, 3):
+        for j in range(0, 3):
+            if current_state[i][j] == '.':
+                current_state[i][j] = 'O'
+
+                (m, _, _) = min_alpha_beta(alpha, beta)
+
+                if m > maxv:
+                    maxv = m
+                    px = i
+                    py = j
+
+                current_state[i][j] = '.'
+
+                if maxv >= beta:
+                    return (maxv, px, py)
+
+                if maxv > alpha:
+                    alpha = maxv
+
+    return (maxv, px, py)
+
+
+def min_alpha_beta(alpha, beta):
+    minv = 2
+    qx = None
+    qy = None
+
+    result = is_end()
+
+    if result == 'X':
+        return (-1, 0, 0)
+    elif result == 'O':
+        return (1, 0, 0)
+    elif result == '.':
+        return (0, 0, 0)
+
+    for i in range(0, 3):
+        for j in range(0, 3):
+            if current_state[i][j] == '.':
+                current_state[i][j] = 'X'
+
+                (m, _, _) = max_alpha_beta(alpha, beta)
+
+                if m < minv:
+                    minv = m
+                    qx = i
+                    qy = j
+
+                current_state[i][j] = '.'
+
+                if minv <= alpha:
+                    return (minv, qx, qy)
+
+                if minv < beta:
+                    beta = minv
+
+    return (minv, qx, qy)
 ```
 
 
