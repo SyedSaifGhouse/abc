@@ -1,4 +1,21 @@
-# IMPORTANT PROGRAMS
+# WEB DATA MINING LABORATORY
+
+## EXPERIMENT INDEX
+
+| EXP NO | EXPERIMENT NAME | GITHUB |
+|:---:|---|:---:|
+| 01 | [Creation of Employee, Weather Dataset in WEKA and Preprocessing](#ex1-creation-of-employee-weather-dataset-in-weka-data-mining-and-analysis-tool-and-perform-preprocessing) | [<img src="https://img.shields.io/badge/GitHub-EX1-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP1) |
+| 02 | [Generating Association Rules using Apriori Algorithm](#ex2-generating-association-rules-for-employee-dataset-using-apriori-algorithm) | [<img src="https://img.shields.io/badge/GitHub-EX2-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP2) |
+| 03 | [Implementation of GSP Algorithm in Python](#ex3-implementation-of-gsp-algorithm-in-python) | [<img src="https://img.shields.io/badge/GitHub-EX3-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP3) |
+| 04 | [Cluster and Visitor Segmentation](#ex4-implementation-of-cluster-and-visitor-segmentation-for-navigation-patterns) | [<img src="https://img.shields.io/badge/GitHub-EX4-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP4) |
+| 05 | [Information Retrieval Using Boolean Model](#ex5-information-retrieval-using-boolean-model-in-python) | [<img src="https://img.shields.io/badge/GitHub-EX5-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP5) |
+| 06 | [Information Retrieval Using Vector Space Model](#ex6-information-retrieval-using-vector-space-model-in-python) | [<img src="https://img.shields.io/badge/GitHub-EX6-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP6) |
+| 07 | [Link Analysis Using HITS Algorithm](#expno-7--ex7-implementation-of-link-analysis-using-hits-algorithm) | [<img src="https://img.shields.io/badge/GitHub-EX7-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP7) |
+| 08 | [Web Scraping on E-commerce Platform](#ex8-web-scraping-on-e-commerce-platform-using-beautifulsoup) | [<img src="https://img.shields.io/badge/GitHub-EX8-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP8) |
+| 09 | [Preprocessing Twitter Data Using RapidMiner](#ex9-preprocessing-on-twitter-data-using-rapidminer) | [<img src="https://img.shields.io/badge/GitHub-EX9-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP9) |
+| 10 | [Sentiment Analysis Using RapidMiner](#ex10-project-sentimental-analysis-on-any-dataset-using-rapidminer) | [<img src="https://img.shields.io/badge/GitHub-EX10-black?logo=github" />](https://github.com/SyedSaifGhouse/WDM_EXP10) |
+
+---
 
 # EX1 Creation of Employee, Weather dataset in WEKA Data Mining and Analysis Tool and perform Preprocessing
 https://github.com/SyedSaifGhouse/WDM_EXP1
